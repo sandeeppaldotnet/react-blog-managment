@@ -1,0 +1,695 @@
+/* ============================================================
+   index.css — Global brand styles for Inkora blog app
+   Uses CSS variables + Bootstrap 5 (loaded in App.jsx)
+   ============================================================ */
+
+/* Google Fonts: Fraunces (display) + Outfit (UI body) */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap");
+
+/* ---------- Design tokens (avoid purple / cream-terracotta clichés) ---------- */
+:root {
+  /* Deep ink navy for text + hero */
+  --ink: #0b1f2a;
+  /* Soft paper background with slight cool tint */
+  --paper: #f3f7f8;
+  /* Seafoam accent for CTAs / focus */
+  --accent: #1c8a8f;
+  /* Darker accent for hover */
+  --accent-dark: #14686c;
+  /* Warm sand highlight for soft surfaces */
+  --sand: #e7efef;
+  /* Muted text */
+  --muted: #5b6b73;
+  /* Card surface */
+  --surface: #ffffff;
+  /* Soft shadow */
+  --shadow: 0 18px 40px rgba(11, 31, 42, 0.08);
+  /* Radius */
+  --radius: 1.1rem;
+  /* Fonts */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  /* Include padding inside width calculations */
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth in-page jumps */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Body font */
+  font-family: var(--font-body);
+  /* Default text color */
+  color: var(--ink);
+  /* Atmospheric page background (soft gradient, not flat) */
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(28, 138, 143, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(11, 31, 42, 0.06), transparent 55%),
+    var(--paper);
+  /* Remove default margin */
+  margin: 0;
+  /* Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Make links inherit color unless a class overrides */
+a {
+  /* Default link color */
+  color: var(--accent-dark);
+  /* No underline by default for cleaner UI */
+  text-decoration: none;
+}
+
+/* Underline on hover for accessibility */
+a:hover {
+  /* Slightly darker on hover */
+  color: var(--ink);
+}
+
+/* App shell ensures footer sticks to bottom via flex */
+.app-shell {
+  /* Minimum full viewport height */
+  min-height: 100vh;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  /* Semi-transparent ink bar */
+  background: rgba(11, 31, 42, 0.92) !important;
+  /* Blur for modern glass feel */
+  backdrop-filter: blur(10px);
+  /* Soft bottom edge */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  /* Mild entrance motion */
+  animation: navIn 0.6s ease both;
+}
+
+/* Brand cluster */
+.brand-mark {
+  /* Align icon + text */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  /* Stronger brand weight */
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-icon {
+  /* Accent icon */
+  color: #7fd0d4;
+}
+
+.brand-text {
+  /* Display font for brand wordmark */
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+/* Active NavLink styling from React Router */
+.app-navbar .nav-link.active {
+  /* Bright active state */
+  color: #fff !important;
+  /* Soft underline cue */
+  box-shadow: inset 0 -2px 0 #7fd0d4;
+}
+
+.app-navbar .nav-link {
+  /* Comfortable tap target */
+  font-weight: 500;
+}
+
+.btn-create {
+  /* Compact create button */
+  font-weight: 600;
+}
+
+/* ---------- Hero (homepage first viewport) ---------- */
+.hero-section {
+  /* Relative so atmosphere layers can sit behind content */
+  position: relative;
+  /* Full-bleed under the navbar */
+  overflow: hidden;
+  /* Taller first viewport for a stronger landing feel */
+  padding: 0;
+  /* Light text on dark photography */
+  color: #f4fbfb;
+  /* Soft rise-in motion */
+  animation: heroIn 0.9s ease both;
+}
+
+.hero-atmosphere {
+  /* Absolute full-bleed background plane */
+  position: absolute;
+  inset: 0;
+  /* Richer writing-desk photo + deeper cinematic grade */
+  background:
+    linear-gradient(
+      105deg,
+      rgba(8, 22, 30, 0.94) 0%,
+      rgba(11, 31, 42, 0.72) 48%,
+      rgba(20, 70, 78, 0.45) 100%
+    ),
+    url("https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1920&q=80")
+      center / cover no-repeat;
+  /* Sit behind content */
+  z-index: 0;
+  /* Slow ken-burns style zoom for presence */
+  animation: heroZoom 18s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+
+/* Extra vignette so brand text stays crisp on busy photos */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 70%, rgba(28, 138, 143, 0.18), transparent 50%),
+    linear-gradient(to top, rgba(8, 22, 30, 0.55), transparent 42%);
+}
+
+/* Soft floating orbs for depth (not badges / chips) */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-orb-one {
+  width: 220px;
+  height: 220px;
+  top: 18%;
+  right: 12%;
+  background: rgba(127, 208, 212, 0.16);
+  animation: orbFloat 9s ease-in-out infinite alternate;
+}
+
+.hero-orb-two {
+  width: 140px;
+  height: 140px;
+  bottom: 22%;
+  right: 28%;
+  background: rgba(255, 255, 255, 0.06);
+  animation: orbFloat 11s ease-in-out infinite alternate-reverse;
+}
+
+.hero-content {
+  /* Above atmosphere + vignette */
+  position: relative;
+  z-index: 2;
+  /* Generous padding inside the full-bleed hero */
+  padding: 6.5rem 0 5.5rem;
+}
+
+.min-hero {
+  /* Fill most of the first viewport */
+  min-height: calc(100vh - 64px);
+}
+
+.hero-brand {
+  /* Brand-first signal — largest type in the hero */
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  margin-bottom: 1.35rem;
+  letter-spacing: -0.035em;
+  /* Soft glow so the wordmark feels premium */
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: brandIn 1s ease both;
+}
+
+.hero-headline {
+  /* Supporting headline — clearly smaller than brand */
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  max-width: 16ch;
+  line-height: 1.2;
+  margin-bottom: 1.15rem;
+  color: rgba(244, 251, 251, 0.95);
+  animation: brandIn 1s ease 0.12s both;
+}
+
+.hero-support {
+  /* One short supporting sentence */
+  max-width: 34rem;
+  color: rgba(243, 247, 248, 0.78);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  animation: brandIn 1s ease 0.22s both;
+}
+
+.hero-cta {
+  animation: brandIn 1s ease 0.32s both;
+}
+
+.btn-hero-primary {
+  /* Accent filled CTA */
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(28, 138, 143, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-hero-primary:hover {
+  background: var(--accent-dark) !important;
+  border-color: var(--accent-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(20, 104, 108, 0.4);
+}
+
+.btn-hero-secondary {
+  /* Outline CTA with glass feel */
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.85rem 1.45rem;
+  border-width: 1.5px !important;
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.04) !important;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-hero-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Bottom scroll cue */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0.7;
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, transparent, #7fd0d4);
+}
+
+.hero-scroll-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 247, 248, 0.7);
+}
+
+/* ---------- Sections ---------- */
+.section-block {
+  /* Consistent vertical rhythm */
+  padding: 4rem 0;
+}
+
+.section-featured {
+  /* Slightly different surface to separate sections */
+  background: linear-gradient(180deg, transparent, rgba(28, 138, 143, 0.05));
+}
+
+.section-title {
+  /* Display headings */
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.section-support {
+  /* Muted supporting copy */
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.feature-item {
+  /* Not a heavy card — just spaced content */
+  padding: 0.25rem 0.1rem;
+  height: 100%;
+  /* Subtle rise on hover for motion presence */
+  transition: transform 0.25s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  /* Accent icon size */
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-text {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* ---------- Post cards ---------- */
+.post-card {
+  /* Soft elevated surface for interactive list items */
+  background: var(--surface);
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(11, 31, 42, 0.12);
+}
+
+.post-card-media {
+  /* Crop image cleanly */
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.post-card-img {
+  /* Fill the media frame */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.post-card:hover .post-card-img {
+  /* Gentle zoom on hover */
+  transform: scale(1.05);
+}
+
+.post-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.stretched-link-title {
+  /* Title looks like body text but is a link */
+  color: inherit;
+}
+
+.stretched-link-title:hover {
+  color: var(--accent-dark);
+}
+
+.post-card-excerpt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tag-badge {
+  font-weight: 500;
+  border: 1px solid rgba(11, 31, 42, 0.08);
+}
+
+.read-link {
+  color: var(--accent-dark) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.read-link:hover {
+  color: var(--ink) !important;
+}
+
+/* ---------- Buttons / forms ---------- */
+.btn-brand {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background: var(--accent-dark) !important;
+  border-color: var(--accent-dark) !important;
+  color: #fff !important;
+}
+
+.search-bar .form-control {
+  border-radius: 0.7rem 0 0 0.7rem;
+  padding: 0.7rem 1rem;
+}
+
+.tag-chip {
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.login-card,
+.form-card {
+  background: var(--surface);
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow);
+}
+
+.demo-hint {
+  background: var(--sand);
+  border-radius: 0.8rem;
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.demo-hint code {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Detail page ---------- */
+.detail-cover {
+  border-radius: calc(var(--radius) + 0.2rem);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.detail-cover-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.detail-body p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: #24363f;
+}
+
+.comment-list {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.comment-item {
+  padding: 1rem 1.15rem !important;
+}
+
+.comment-user {
+  color: var(--ink);
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard-table-wrap {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.dashboard-table thead {
+  background: var(--sand);
+}
+
+.dashboard-title {
+  font-weight: 600;
+  max-width: 28rem;
+}
+
+/* ---------- Loading / footer / 404 ---------- */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+}
+
+.loading-spinner {
+  color: var(--accent) !important;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.loading-label {
+  color: var(--muted);
+}
+
+.app-footer {
+  background: var(--ink);
+  color: rgba(243, 247, 248, 0.78);
+  margin-top: auto;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.footer-brand:hover {
+  color: #7fd0d4;
+}
+
+.footer-note {
+  color: rgba(243, 247, 248, 0.65);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+.footer-copy {
+  color: rgba(243, 247, 248, 0.55);
+}
+
+.notfound-code {
+  color: var(--accent);
+  font-family: var(--font-display);
+}
+
+.alert-message {
+  border-radius: 0.8rem;
+}
+
+/* ---------- Motions ---------- */
+@keyframes heroIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes brandIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, -18px, 0);
+  }
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(4px);
+  }
+}
+
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 767.98px) {
+  .hero-content {
+    padding: 4.25rem 0 4rem;
+  }
+
+  .min-hero {
+    min-height: calc(100vh - 56px);
+  }
+
+  .hero-orb-one,
+  .hero-orb-two {
+    opacity: 0.5;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .section-block {
+    padding: 2.75rem 0;
+  }
+}
